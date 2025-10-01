@@ -1,0 +1,85 @@
+/* Glowing I Love You text */
+#glow-love-text {
+	position: fixed;
+	left: 50%;
+	bottom: 40px;
+	transform: translateX(-50%);
+	color: #fff;
+	font-size: 5.5rem;
+	font-family: 'Brush Script MT', cursive, sans-serif;
+	text-shadow:
+		0 0 10px #ff69b4,
+		0 0 20px #ff69b4,
+		0 0 40px #ff69b4,
+		0 0 80px #fff,
+		0 0 120px #fff;
+	letter-spacing: 4px;
+	z-index: 10;
+	user-select: none;
+	pointer-events: none;
+	animation: glow-pulse 2s infinite alternate;
+}
+
+@keyframes glow-pulse {
+	0% {
+		text-shadow:
+			0 0 10px #ff69b4,
+			0 0 20px #ff69b4,
+			0 0 40px #ff69b4,
+			0 0 80px #fff,
+			0 0 120px #fff;
+	}
+	100% {
+		text-shadow:
+			0 0 20px #ff1493,
+			0 0 40px #ff1493,
+			0 0 80px #ff69b4,
+			0 0 160px #fff,
+			0 0 240px #fff;
+	}
+}
+/* Overlay image inside the heart */
+#heart-img-overlay {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -55%);
+	width: fit-content;
+	height: fit-content;
+	object-fit: fill;
+	border-radius: 50%;
+	box-shadow: 0 0 40px 10px #f0a6, 0 0 0 8px #fff2;
+	pointer-events: none
+	
+}
+body {
+	background-color: #000;
+	margin: 0;
+	overflow: hidden;
+	background-repeat: no-repeat;
+}
+
+body {
+  background-color: #000;
+  margin: 0;
+  overflow: hidden;
+  background-repeat: no-repeat;
+}
+
+h1 {
+	color: #fff;
+	text-align: center;
+	font-family: cursive;
+	margin-top: 20px;
+	letter-spacing: 2px;
+	font-size: 2.5rem;
+	text-shadow: 0 2px 8px #f0a, 0 0px 20px #fff;
+}
+
+canvas {
+	display: block;
+	margin: 0 auto;
+	box-shadow: 0 0 40px 10px #f0a6, 0 0 0 8px #fff2, 0 0 80px 20px #f0a2;
+	border-radius: 20px;
+	background: transparent;
+}

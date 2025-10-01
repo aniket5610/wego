@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For My Love ❤️</title>
+
+
+<style>
+
+  :root{
+    --bg1:#0f1021;
+    --bg2:#2d1e2f;
+    --accent:#ff4d6d;
+    --gold:#ffcf56;
+    --soft:#ffdbe6;
+    --mint:#9ef9c9;
+    --violet:#b39ddb;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color:#fff; overflow:hidden;}
+  body{
+    background: radial-gradient(1200px 800px at 20% 10%, #1b1730 0%, var(--bg1) 50%, #0a0a13 100%),
+                linear-gradient(120deg, var(--bg2), #141421);
+  }
+
+  /* Subtle stars */
+  .stars, .stars::after{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background: transparent url('data:image/svg+xml;utf8,\
+      <svg xmlns="http://www.w3.org/2000/svg" width=\"100\" height=\"100\">\
+        <circle cx=\"10\" cy=\"10\" r=\"1\" fill=\"white\" opacity=\"0.8\"/>\
+        <circle cx=\"70\" cy=\"40\" r=\"1\" fill=\"white\" opacity=\"0.6\"/>\
+        <circle cx=\"30\" cy=\"80\" r=\"1\" fill=\"white\" opacity=\"0.7\"/>\
+        <circle cx=\"90\" cy=\"70\" r=\"1\" fill=\"white\" opacity=\"0.5\"/>\
+      </svg>') repeat;
+    animation: twinkle 10s linear infinite;
+  }
+  .stars::after{content:""; transform:scale(1.5); opacity:0.5; animation-duration:14s;}
+  @keyframes twinkle { 0%{opacity:.6} 50%{opacity:.85} 100%{opacity:.6} }
+
+  /* Layout */
+  .wrap{
+    position:relative; z-index:1; height:100%; width:100%;
+    display:grid; place-items:center; padding:20px;
+  }
+  .card{
+    width:min(900px, 95vw);
+    border-radius:24px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    overflow:hidden;
+  }
+  .header{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:18px 22px; border-bottom:1px solid rgba(255,255,255,0.12);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  }
+  .title{
+    font-weight:700; letter-spacing:.5px; font-size:22px;
+  }
+  .sub{
+    font-size:13px; opacity:.8
+  }
+  .controls{
+    display:flex; flex-wrap:wrap; gap:10px;
+  }
+  .btn{
+    border:none; padding:10px 14px; border-radius:12px; cursor:pointer;
+    font-weight:600; color:#1a1a24; background:var(--soft);
+    transition:.2s transform, .2s box-shadow, .2s background;
+    box-shadow: 0 6px 14px rgba(255, 158, 197, 0.25);
+  }
+  .btn:hover{ transform:translateY(-2px) }
+  .btn.primary{ background:var(--mint) }
+  .btn.accent{ background:#ffc1d6 }
+  .btn.gold{ background:linear-gradient(180deg, #ffe39a, #ffc95d); color:#5c3d00 }
+  .btn.dark{ background:#d8d6ff; color:#2b2466 }
+
+  .content{
+    display:grid; grid-template-columns: 1.1fr .9fr; gap:20px;
+    padding:22px;
+  }
+  @media (max-width: 860px){
+    .content{ grid-template-columns: 1fr; }
+  }
+
+  /* Poem panel */
+  .poem{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:18px; padding:20px; min-height:260px;
+    position:relative; overflow:hidden;
+  }
+  .poem h2{ margin:0 0 8px; font-size:20px; color:#ffe7f0 }
+  .poem .lines{ font-size:18px; line-height:1.6; white-space:pre-wrap }
+  .type{ border-right:2px solid #fff; animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { border-color: transparent } }
+
+  /* Cake panel */
+  .scene{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:18px; padding:16px; position:relative; min-height:260px;
+    display:grid; place-items:center; overflow:hidden;
+  }
+  .cake-wrap{ position:relative; width:260px; height:240px }
+  /* Cake base using CSS only */
+  .plate{
+    position:absolute; bottom:10px; left:50%; transform:translateX(-50%);
+    width:260px; height:22px; background:linear-gradient(#eaeaea, #cfcfcf);
+    border-radius:14px; box-shadow: inset 0 2px 0 #fff, 0 8px 20px rgba(0,0,0,0.25);
+  }
+  .cake{
+    position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+    width:220px; height:120px; background: #ffb1c1;
+    border-radius:16px 16px 10px 10px;
+    box-shadow: inset 0 -18px 0 #ff8aa5, 0 10px 18px rgba(0,0,0,0.25);
+  }
+  .layer{
+    position:absolute; left:50%; transform:translateX(-50%);
+    width:185px; height:70px; background:#ffd3dd; bottom:140px;
+    border-radius:14px; box-shadow: inset 0 -12px 0 #ffabbe;
+  }
+  .icing{
+    position:absolute; left:50%; transform:translateX(-50%); bottom:188px;
+    width:200px; height:22px; background:#ffffffcc; border-radius:12px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+  }
+  .drip{
+    position:absolute; width:16px; background:#ffffffcc; border-radius:10px;
+    bottom:168px; animation: drip 3s ease-in-out infinite;
+  }
+  .drip:nth-child(1){ height:28px; left:44% }
+  .drip:nth-child(2){ height:22px; left:52%; animation-delay: .7s }
+  .drip:nth-child(3){ height:26px; left:60%; animation-delay: 1.2s }
+  @keyframes drip { 50%{ transform: translateY(6px)} }
+
+  /* Candles */
+  .candle{
+    position:absolute; bottom: 210px;
+    width:14px; height:46px; background: repeating-linear-gradient(90deg, #ffdce6 0 6px, #ffa3bd 6px 12px);
+    border-radius:6px; box-shadow: 0 1px 0 #fff;
+  }
+  .candle:nth-child(1){ left:50%; transform:translate(-40px,0)}
+  .candle:nth-child(2){ left:50%; transform:translate(-7px,0)}
+  .candle:nth-child(3){ left:50%; transform:translate(26px,0)}
+  .wick{
+    position:absolute; top:-8px; left:50%; transform:translateX(-50%);
+    width:2px; height:10px; background:#333; border-radius:1px;
+  }
+  .flame{
+    position:absolute; top:-22px; left:50%; transform:translateX(-50%);
+    width:12px; height:18px; background: radial-gradient(ellipse at 50% 60%, #fffbd1 0%, #ffd36b 45%, #ff9f43 70%, rgba(255,0,0,0) 75%);
+    border-radius:50% 50% 50% 50%;
+    filter: drop-shadow(0 0 8px #ffdd8a);
+    opacity:0; transform-origin:50% 100%;
+  }
+  .flame.on{ opacity:1; animation: flicker .18s infinite alternate }
+  @keyframes flicker{
+    from{ transform: translateX(-50%) scale(1) rotate(-2deg); filter: drop-shadow(0 0 6px #ffdd8a); }
+    to{ transform: translateX(-50%) scale(1.08) rotate(2deg); filter: drop-shadow(0 0 12px #ffd56a); }
+  }
+
+  /* Floating balloons */
+  .balloon{
+    position:fixed; bottom:-120px; width:52px; height:68px; border-radius:50% 50% 45% 45%;
+    background: var(--accent); box-shadow: inset -6px -10px 12px rgba(0,0,0,0.18), 0 8px 16px rgba(0,0,0,0.3);
+    animation: floatUp 9s ease-in infinite;
+  }
+  .balloon::after{
+    content:""; position:absolute; top:62px; left:25px; width:2px; height:60px; background:#ddd; opacity:.8;
+  }
+  .balloon::before{
+    content:""; position:absolute; top:54px; left:21px; width:10px; height:8px; background:#f4f4f4; border-radius:2px;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) translateX(0) scale(1); opacity:0 }
+    10%{ opacity:1 }
+    100%{ transform: translateY(-120vh) translateX(var(--drift, 40px)) scale(1.05); opacity:0.9 }
+  }
+
+  /* Kisses / hearts */
+  .kiss{
+    position:fixed; font-size:28px; animation: rise 5.5s ease-out forwards; filter: drop-shadow(0 0 6px rgba(255,77,109,.6));
+  }
+  @keyframes rise{
+    0%{ transform: translateY(0) scale(.9) rotate(0); opacity:0 }
+    10%{ opacity:1 }
+    100%{ transform: translateY(-90vh) scale(1.2) rotate(-10deg); opacity:0 }
+  }
+
+  /* Teddy */
+  .teddy{
+    position:absolute; right:16px; bottom:10px; font-size:56px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4));
+    animation: bounce 2.2s ease-in-out infinite;
+  }
+  @keyframes bounce { 50%{ transform: translateY(-8px)} }
+
+  /* Footer note */
+  .note{
+    text-align:center; padding:10px 18px; font-size:13px; opacity:.8; border-top:1px solid rgba(255,255,255,0.12)
+  }
+
+  /* Confetti canvas */
+  canvas#confetti{ position:fixed; inset:0; pointer-events:none; z-index:2 }
+
+  /* Gentle pulse for main button */
+  .pulse{ animation: pulse 1.6s ease-in-out infinite }
+  @keyframes pulse { 50%{ transform: scale(1.03)} }
+</style>
+</head>
+<body>
+
+  <button id="closeBtn" style="position: fixed; top: 20px; right: 20px; z-index: 9999; width: 50px; height: 50px; border-radius: 50%; font-size: 20px; display: flex; align-items: center; justify-content: center; padding: 0; background: #fff; border: 2px solid #ff69b4; color: #ff69b4; cursor: pointer; box-shadow: 0 2px 8px #ff69b4a0;">&#10006;</button>
+  <script>
+    document.getElementById('closeBtn').onclick = function() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = '../main.html';
+      }
+    };
+  </script>
+<canvas id="confetti"></canvas>
+<div class="stars"></div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="header">
+      <div>
+        <div class="title">For My Love, <span id="herName">My Wife</span> 💖</div>
+        <div class="sub">A tiny universe of surprises, just for your smile.</div>
+      </div>
+      <div class="controls">
+        <button class="btn primary pulse" id="startBtn">Start surprise</button>
+        <button class="btn gold" id="candlesBtn">Light candles</button>
+        <button class="btn accent" id="balloonsBtn">Release balloons</button>
+        <button class="btn dark" id="kissesBtn">Shower kisses</button>
+        <button class="btn" id="wishBtn">Make a wish ✨</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- Poem -->
+      <div class="poem">
+        <h2>Poem for you</h2>
+        <div id="poem" class="lines type"></div>
+        <div class="teddy" title="hug me">🧸</div>
+      </div>
+
+      <!-- Cake -->
+      <div class="scene">
+        <div class="cake-wrap" aria-label="cake with candles">
+          <div class="plate"></div>
+          <div class="cake"></div>
+          <div class="layer"></div>
+          <div class="icing"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+
+          <div class="candle">
+            <div class="wick"></div>
+            <div class="flame"></div>
+          </div>
+          <div class="candle">
+            <div class="wick"></div>
+            <div class="flame"></div>
+          </div>
+          <div class="candle">
+            <div class="wick"></div>
+            <div class="flame"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">Made with love by <span id="yourName">Aniket</span> • Click “Start surprise” and then explore the buttons</div>
+  </div>
+</div>
+
+<script>
+  // ==== Customize names here ====
+  const YOUR_NAME = "Aniket";         // your name
+  const HER_NAME  = "Smiley";           // her name (e.g., "Ananya", "Priya")
+
+  // ==== Poem (edit or replace) ====
+  // Keep each line as a string; timing reveals line by line
+  const POEM_LINES = [
+    "In the quiet between heartbeats, I find you,",
+    "like dawn finding the courage to become day.",
+    "Every ordinary minute turns pink and gold",
+    "whenever your laughter chooses to stay.",
+    "",
+    "Teri muskurahat se hi mehke meri raatein,",
+    "tera haath mere haath mein — saari baatein.",
+    "Hum aur thoda sa waqt, thoda sa pyaar,",
+    "aur humesha ke liye — tum, bas tum hi mere yaar.",
+    "",
+    "So make a wish, my love — I’ll hold the wind still,",
+    "and teach the stars your beautiful name."
+  ];
+
+  // ==== Elements ====
+  const poemEl = document.getElementById('poem');
+  const startBtn = document.getElementById('startBtn');
+  const candlesBtn = document.getElementById('candlesBtn');
+  const balloonsBtn = document.getElementById('balloonsBtn');
+  const kissesBtn = document.getElementById('kissesBtn');
+  const wishBtn = document.getElementById('wishBtn');
+  const confettiCanvas = document.getElementById('confetti');
+  const herNameEl = document.getElementById('herName');
+  const yourNameEl = document.getElementById('yourName');
+
+  herNameEl.textContent = HER_NAME;
+  yourNameEl.textContent = YOUR_NAME;
+
+  // ==== Typewriter for poem ====
+  function typePoem(lines, speed=34, lineDelay=350){
+    poemEl.classList.add('type');
+    poemEl.textContent = "";
+    let i = 0;
+    function nextLine(){
+      if(i >= lines.length){
+        poemEl.classList.remove('type');
+        return;
+      }
+      const line = lines[i];
+      let j = 0;
+      const lineSpan = document.createElement('span');
+      poemEl.appendChild(lineSpan);
+      const br = document.createElement('br');
+
+      const interval = setInterval(()=>{
+        if(j <= line.length){
+          lineSpan.textContent = line.slice(0, j++);
+        }else{
+          clearInterval(interval);
+          poemEl.appendChild(br);
+          i++;
+          setTimeout(nextLine, lineDelay);
+        }
+      }, speed);
+    }
+    nextLine();
+  }
+
+  // ==== Candles ====
+  const flames = Array.from(document.querySelectorAll('.flame'));
+  let candlesOn = false;
+  function toggleCandles(on=true){
+    candlesOn = on;
+    flames.forEach(f => f.classList.toggle('on', on));
+    if(on){ playChime(523.25); playChime(659.25, 120); playChime(784.00, 240); }
+  }
+
+  // ==== Balloons ====
+  const colors = ['#ff4d6d','#ffb703','#8ecae6','#b39ddb','#9ef9c9','#ffd3dd'];
+  function releaseBalloons(count=18){
+    for(let i=0;i<count;i++){
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      const c = colors[Math.floor(Math.random()*colors.length)];
+      b.style.background = `radial-gradient(circle at 30% 30%, #ffffffaa 0 14%, ${c} 15% 100%)`;
+      const x = Math.random()*100;
+      b.style.left = x + 'vw';
+      b.style.setProperty('--drift', (Math.random()*120-60)+'px');
+      b.style.animationDuration = (7 + Math.random()*5) + 's';
+      document.body.appendChild(b);
+      setTimeout(()=> b.remove(), 12000);
+    }
+    playChime(440); playChime(659.25, 90);
+  }
+
+  // ==== Kisses / hearts ====
+  const kissEmos = ['💋','💖','💞','❤️','😘','💗','💕'];
+  function showerKisses(count=24){
+    for(let i=0;i<count;i++){
+      const k = document.createElement('div');
+      k.className = 'kiss';
+      k.textContent = kissEmos[Math.floor(Math.random()*kissEmos.length)];
+      k.style.left = (Math.random()*92+2) + 'vw';
+      k.style.bottom = '-40px';
+      k.style.fontSize = (22 + Math.random()*22) + 'px';
+      k.style.animationDuration = (4 + Math.random()*3.5) + 's';
+      document.body.appendChild(k);
+      setTimeout(()=> k.remove(), 7000);
+    }
+    playChime(523.25);
+  }
+
+  // ==== Confetti ====
+  const ctx = confettiCanvas.getContext('2d');
+  let confettiPieces = [];
+  function resizeCanvas(){
+    confettiCanvas.width = innerWidth;
+    confettiCanvas.height = innerHeight;
+  }
+  addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function makeConfetti(n=160){
+    const cols = ['#ff4d6d','#ffd166','#06d6a0','#118ab2','#b39ddb','#ffffff'];
+    for(let i=0;i<n;i++){
+      confettiPieces.push({
+        x: Math.random()*confettiCanvas.width,
+        y: -20 - Math.random()*innerHeight,
+        w: 6 + Math.random()*6,
+        h: 10 + Math.random()*14,
+        r: Math.random()*Math.PI,
+        v: 1 + Math.random()*2,
+        dr: (Math.random()-.5)*0.2,
+        col: cols[Math.floor(Math.random()*cols.length)]
+      });
+    }
+  }
+  function drawConfetti(){
+    ctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+    confettiPieces.forEach(p=>{
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.r);
+      ctx.fillStyle = p.col;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+      p.y += p.v;
+      p.x += Math.sin(p.y*0.02)*0.6;
+      p.r += p.dr;
+    });
+    confettiPieces = confettiPieces.filter(p=> p.y < confettiCanvas.height + 40);
+    requestAnimationFrame(drawConfetti);
+  }
+  drawConfetti();
+
+  // ==== Tiny chime using WebAudio ====
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx;
+  function playChime(freq=440, delay=0){
+    if(!audioCtx) audioCtx = new AudioCtx();
+    const t0 = audioCtx.currentTime + delay/1000;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(0.16, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.6);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(t0);
+    o.stop(t0 + 0.65);
+  }
+
+  // ==== Wish action ====
+  function makeWish(){
+    makeConfetti(220);
+    playChime(784); playChime(987.8, 100); playChime(1318.5, 220);
+    // softly flicker candles brighter
+    flames.forEach(f=>{
+      if(!f.classList.contains('on')) return;
+      f.style.filter = 'drop-shadow(0 0 18px #ffe89a)';
+      setTimeout(()=> f.style.filter = '', 800);
+    });
+    toast(`Happy moments, ${HER_NAME}! ✨ Make a wish.`);
+  }
+
+  // ==== Toast message ====
+  function toast(msg){
+    const t = document.createElement('div');
+    t.textContent = msg;
+    t.style.position = 'fixed';
+    t.style.left='50%'; t.style.top='18px'; t.style.transform='translateX(-50%)';
+    t.style.background='rgba(0,0,0,.6)';
+    t.style.color='#fff';
+    t.style.padding='10px 14px';
+    t.style.borderRadius='12px';
+    t.style.backdropFilter='blur(6px)';
+    t.style.boxShadow='0 8px 18px rgba(0,0,0,.3)';
+    t.style.zIndex='5';
+    document.body.appendChild(t);
+    setTimeout(()=>{ t.style.transition='all .5s'; t.style.opacity='0'; t.style.transform='translate(-50%, -6px)'; }, 1600);
+    setTimeout(()=> t.remove(), 2200);
+  }
+
+  // ==== Start sequence ====
+  startBtn.addEventListener('click', ()=>{
+    startBtn.classList.remove('pulse');
+    typePoem(POEM_LINES);
+    releaseBalloons(10);
+    toggleCandles(true);
+    showerKisses(8);
+    makeConfetti(140);
+    toast(`For you, ${Smiley}, with all my love. 💖`);
+  });
+
+  candlesBtn.addEventListener('click', ()=> toggleCandles(!candlesOn));
+  balloonsBtn.addEventListener('click', ()=> releaseBalloons(18));
+  kissesBtn.addEventListener('click', ()=> showerKisses(24));
+  wishBtn.addEventListener('click', makeWish);
+
+  // A gentle auto greeting
+  setTimeout(()=> toast("Tip: Click the buttons for surprises!"), 1100);
+</script>
+</body>
+</html>
